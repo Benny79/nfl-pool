@@ -37,6 +37,18 @@ tr.me td{font-weight:650}
 .err{color:var(--bad)}
 details summary{cursor:pointer;color:var(--muted)}
 details p{color:var(--muted);font-size:13px;max-width:60em}
+.grid td,.grid th{text-align:center;padding:6px 8px}
+.grid th:first-child,.grid td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
+.grid td.game{white-space:nowrap}
+.grid .gk{display:block;color:var(--muted);font-size:11px}
+.grid th .acc{display:block;font-weight:400;font-size:11px}
+.ok{background:rgba(27,175,122,.18)}
+.no{background:rgba(192,57,43,.16)}
+.dog{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:6px 0 8px}
+.key span{display:inline-flex;align-items:center;gap:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px}
 footer{color:var(--muted);font-size:12px}
 </style>
 </head>
@@ -50,7 +62,30 @@ footer{color:var(--muted);font-size:12px}
 
   <section class="cards" id="cards" aria-label="Ben at a glance"></section>
 
+  <section id="prev">
+    <p class="tag">Previous week</p>
+    <h2 id="prev-h">Last week's picks</h2>
+    <div class="key"><span><i class="ok"></i>Correct</span><span><i class="no"></i>Wrong</span><span>Favorite shown with its win chance</span></div>
+    <div class="tw"><table class="grid" id="prev-grid"></table></div>
+  </section>
+
+  <section id="cur">
+    <p class="tag">Current week</p>
+    <h2 id="cur-h">This week's estimated picks</h2>
+    <p class="sub" id="cur-sub"></p>
+    <div class="key"><span><span class="dog">TEAM</span> = expected to take the underdog</span><span>% under each name = how often these estimates have matched that player's real picks</span></div>
+    <div class="tw"><table class="grid" id="cur-grid"></table></div>
+  </section>
+
+  <section id="next">
+    <p class="tag">Next week</p>
+    <h2 id="next-h">Next week's estimated picks</h2>
+    <p class="sub" id="next-sub"></p>
+    <div class="tw"><table class="grid" id="next-grid"></table></div>
+  </section>
+
   <section>
+    <p class="tag">Season</p>
     <h2>Standings and projections</h2>
     <p class="sub">Win rate = correct picks ÷ picks made. Projected win rate is for the remaining games.</p>
     <div class="tw"><table>
@@ -89,6 +124,7 @@ footer{color:var(--muted);font-size:12px}
     <summary>How the projections work</summary>
     <p>Each remaining game gets a win probability: the next week's games from current betting lines, later weeks from team ratings implied by this season's betting lines, recent weeks counting more. Each simulated game also gets extra random uncertainty, because lines move and are not perfect.</p>
     <p>In each of 10,000 runs, every person picks by their pattern (using the records as they change during the run), with occasional off-pattern picks in close games at the rate they have shown so far. Ties in the standings share the rank, so the 1st-place chances add to more than 100%.</p>
+    <p>Weekly estimated picks apply each player's pattern to that week's games. Tested on Weeks 3–12, estimates made with that week's betting lines matched about 84% of real picks, and estimates made a week earlier, before lines are posted, about 81%. Ben's own picks are not estimated.</p>
     <p>Not included: missed picks, ties, and teams resting starters in Week 18.</p>
   </details>
 
@@ -101,9 +137,9 @@ footer{color:var(--muted);font-size:12px}
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const pct = d3.format('.1%'), one = d3.format('.1f');
   const ME = 'Ben', HL = ['Ben', 'Adrock', 'Ray Finkle'];
-  let S, W;
+  let S, W, WK;
   try {
-    [S, W] = await Promise.all([fetch('data/standings.json', {cache: 'no-cache'}).then((r) => r.json()), fetch('data/weekly.json', {cache: 'no-cache'}).then((r) => r.json())]);
+    [S, W, WK] = await Promise.all(['standings', 'weekly', 'weeks'].map((f) => fetch('data/' + f + '.json', {cache: 'no-cache'}).then((r) => r.json())));
   } catch (e) {
     document.getElementById('lede').textContent = 'The data files could not be loaded.';
     document.getElementById('lede').className = 'lede err';
@@ -142,6 +178,33 @@ footer{color:var(--muted);font-size:12px}
   };
   fill('standings', [['name'], ['points', String], ['win_pct', pct], ['games_back', String], ['proj_rest_win_pct', pct], ['proj_final_points', one], ['top3_chance', pct], ['first_chance', pct]]);
   fill('patterns', [['name'], ['pattern', null, 't'], ['pattern_match', pct], ['underdog_picks', String], ['underdog_wins', String], ['agree_with_ben', pct]]);
+
+
+  // ---- weekly grids: previous (results), current and next (estimates) ----
+  const pc = d3.format('.0%');
+  function grid(id, wk, results) {
+    const t = document.getElementById(id); t.textContent = '';
+    const thead = t.createTHead(), hr = thead.insertRow(), th0 = document.createElement('th'); th0.textContent = 'Game'; hr.appendChild(th0);
+    wk.players.forEach((p) => { const th = document.createElement('th'); th.textContent = p.name;
+      const sm = document.createElement('span'); sm.className = 'acc'; sm.textContent = results ? p.correct + ' of ' + wk.games.filter((g) => g.winner).length : pc(p.accuracy) + ' match'; th.appendChild(sm); hr.appendChild(th); });
+    const tb = t.createTBody();
+    wk.games.forEach((g, i) => {
+      const tr = tb.insertRow(), td = tr.insertCell(); td.className = 'game';
+      td.append(g.away + ' @ ' + g.home); const k = document.createElement('span'); k.className = 'gk';
+      k.textContent = g.kickoff + ' · ' + g.fav + ' ' + pc(g.fav_pct) + (results && g.winner ? ' · won: ' + g.winner : ''); td.appendChild(k);
+      wk.players.forEach((p) => { const c = tr.insertCell(), pick = p.picks[i]; c.textContent = pick || '—';
+        if (results) { if (pick && g.winner) c.className = pick === g.winner ? 'ok' : 'no'; }
+        else if (pick && pick !== g.fav) c.className = 'dog'; });
+    });
+  }
+  if (WK) {
+    document.getElementById('prev-h').textContent = 'Week ' + WK.previous.week + ': picks and results';
+    document.getElementById('cur-h').textContent = 'Week ' + WK.current.week + ': estimated picks';
+    document.getElementById('next-h').textContent = 'Week ' + WK.next.week + ': estimated picks';
+    document.getElementById('cur-sub').textContent = 'Based on ' + WK.current.basis.toLowerCase() + '. Estimates like these have matched about ' + pc(WK.current.overall_accuracy) + ' of real picks.';
+    document.getElementById('next-sub').textContent = 'Based on ' + WK.next.basis.charAt(0).toLowerCase() + WK.next.basis.slice(1) + '. Estimates this far out have matched about ' + pc(WK.next.overall_accuracy) + ' of real picks.';
+    grid('prev-grid', WK.previous, true); grid('cur-grid', WK.current, false); grid('next-grid', WK.next, false);
+  }
 
   const byWeek = d3.group(W.rows, (r) => +r.week), behind = [];
   for (const [week, wr] of byWeek) { const top = d3.max(wr, (r) => +r.cumulative); wr.forEach((r) => behind.push({name: r.name, week, behind: top - r.cumulative})); }

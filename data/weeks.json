@@ -1,0 +1,824 @@
+{
+ "previous": {
+  "week": 12,
+  "kind": "results",
+  "games": [
+   {
+    "away": "GB",
+    "home": "LAR",
+    "kickoff": "Wed 8pm",
+    "fav": "LAR",
+    "fav_pct": 0.555,
+    "winner": "LAR"
+   },
+   {
+    "away": "CHI",
+    "home": "DET",
+    "kickoff": "Thu 1pm",
+    "fav": "CHI",
+    "fav_pct": 0.517,
+    "winner": "CHI"
+   },
+   {
+    "away": "PHI",
+    "home": "DAL",
+    "kickoff": "Thu 4:30pm",
+    "fav": "DAL",
+    "fav_pct": 0.787,
+    "winner": "PHI"
+   },
+   {
+    "away": "KC",
+    "home": "BUF",
+    "kickoff": "Thu 8:20pm",
+    "fav": "BUF",
+    "fav_pct": 0.585,
+    "winner": "BUF"
+   },
+   {
+    "away": "DEN",
+    "home": "PIT",
+    "kickoff": "Fri 3pm",
+    "fav": "DEN",
+    "fav_pct": 0.678,
+    "winner": "PIT"
+   },
+   {
+    "away": "NO",
+    "home": "CIN",
+    "kickoff": "Sun 1pm",
+    "fav": "CIN",
+    "fav_pct": 0.799,
+    "winner": "CIN"
+   },
+   {
+    "away": "BAL",
+    "home": "HOU",
+    "kickoff": "Sun 1pm",
+    "fav": "HOU",
+    "fav_pct": 0.722,
+    "winner": "HOU"
+   },
+   {
+    "away": "NYG",
+    "home": "IND",
+    "kickoff": "Sun 1pm",
+    "fav": "NYG",
+    "fav_pct": 0.671,
+    "winner": "NYG"
+   },
+   {
+    "away": "TEN",
+    "home": "JAX",
+    "kickoff": "Sun 1pm",
+    "fav": "JAX",
+    "fav_pct": 0.875,
+    "winner": "JAX"
+   },
+   {
+    "away": "NYJ",
+    "home": "MIA",
+    "kickoff": "Sun 1pm",
+    "fav": "NYJ",
+    "fav_pct": 0.722,
+    "winner": "NYJ"
+   },
+   {
+    "away": "ATL",
+    "home": "MIN",
+    "kickoff": "Sun 1pm",
+    "fav": "MIN",
+    "fav_pct": 0.73,
+    "winner": "MIN"
+   },
+   {
+    "away": "NE",
+    "home": "LAC",
+    "kickoff": "Sun 4:05pm",
+    "fav": "NE",
+    "fav_pct": 0.615,
+    "winner": "NE"
+   },
+   {
+    "away": "WSH",
+    "home": "ARI",
+    "kickoff": "Sun 4:25pm",
+    "fav": "WSH",
+    "fav_pct": 0.727,
+    "winner": "WSH"
+   },
+   {
+    "away": "SEA",
+    "home": "SF",
+    "kickoff": "Sun 4:25pm",
+    "fav": "SEA",
+    "fav_pct": 0.514,
+    "winner": "SF"
+   },
+   {
+    "away": "LV",
+    "home": "CLE",
+    "kickoff": "Sun 8:20pm",
+    "fav": "CLE",
+    "fav_pct": 0.707,
+    "winner": "LV"
+   },
+   {
+    "away": "CAR",
+    "home": "TB",
+    "kickoff": "Mon 8:15pm",
+    "fav": "TB",
+    "fav_pct": 0.629,
+    "winner": "CAR"
+   }
+  ],
+  "players": [
+   {
+    "name": "Adrock",
+    "picks": [
+     "LAR",
+     "DET",
+     "DAL",
+     "BUF",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "LAC",
+     "WSH",
+     "SF",
+     "CLE",
+     "CAR"
+    ],
+    "correct": 11
+   },
+   {
+    "name": "Ray Finkle",
+    "picks": [
+     "LAR",
+     "DET",
+     "DAL",
+     "BUF",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "WSH",
+     "SF",
+     "CLE",
+     "TB"
+    ],
+    "correct": 11
+   },
+   {
+    "name": "Ben",
+    "picks": [
+     "LAR",
+     "CHI",
+     "DAL",
+     "BUF",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "WSH",
+     "SF",
+     "CLE",
+     "TB"
+    ],
+    "correct": 12
+   },
+   {
+    "name": "Rainbow Brite",
+    "picks": [
+     "LAR",
+     "DET",
+     "PHI",
+     "KC",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "WSH",
+     "SF",
+     "CLE",
+     "CAR"
+    ],
+    "correct": 12
+   },
+   {
+    "name": "Lari",
+    "picks": [
+     "LAR",
+     "DET",
+     "PHI",
+     "BUF",
+     "DEN",
+     "CIN",
+     "HOU",
+     "IND",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "WSH",
+     "SF",
+     "LV",
+     "TB"
+    ],
+    "correct": 12
+   },
+   {
+    "name": "Ruby",
+    "picks": [
+     "LAR",
+     "DET",
+     "DAL",
+     "BUF",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "WSH",
+     "SF",
+     "CLE",
+     "TB"
+    ],
+    "correct": 11
+   },
+   {
+    "name": "Rudy Fazutti",
+    "picks": [
+     "LAR",
+     "DET",
+     "DAL",
+     "BUF",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "ARI",
+     "SF",
+     "CLE",
+     "TB"
+    ],
+    "correct": 10
+   },
+   {
+    "name": "Hannah",
+    "picks": [
+     "LAR",
+     "DET",
+     "DAL",
+     "KC",
+     "DEN",
+     "CIN",
+     "HOU",
+     "NYG",
+     "JAX",
+     "NYJ",
+     "MIN",
+     "NE",
+     "ARI",
+     "SF",
+     "CLE",
+     "CAR"
+    ],
+    "correct": 10
+   }
+  ]
+ },
+ "current": {
+  "week": 13,
+  "kind": "forecast",
+  "basis": "Current betting lines",
+  "games": [
+   {
+    "away": "KC",
+    "home": "LAR",
+    "kickoff": "Thu 8:15pm",
+    "fav": "KC",
+    "fav_pct": 0.543
+   },
+   {
+    "away": "DET",
+    "home": "ATL",
+    "kickoff": "Sun 1pm",
+    "fav": "DET",
+    "fav_pct": 0.688
+   },
+   {
+    "away": "JAX",
+    "home": "CHI",
+    "kickoff": "Sun 1pm",
+    "fav": "CHI",
+    "fav_pct": 0.632
+   },
+   {
+    "away": "CIN",
+    "home": "CLE",
+    "kickoff": "Sun 1pm",
+    "fav": "CIN",
+    "fav_pct": 0.752
+   },
+   {
+    "away": "GB",
+    "home": "NO",
+    "kickoff": "Sun 1pm",
+    "fav": "GB",
+    "fav_pct": 0.737
+   },
+   {
+    "away": "SF",
+    "home": "NYG",
+    "kickoff": "Sun 1pm",
+    "fav": "SF",
+    "fav_pct": 0.701
+   },
+   {
+    "away": "LAC",
+    "home": "TB",
+    "kickoff": "Sun 1pm",
+    "fav": "TB",
+    "fav_pct": 0.755
+   },
+   {
+    "away": "WSH",
+    "home": "TEN",
+    "kickoff": "Sun 1pm",
+    "fav": "WSH",
+    "fav_pct": 0.701
+   },
+   {
+    "away": "PHI",
+    "home": "ARI",
+    "kickoff": "Sun 4:05pm",
+    "fav": "PHI",
+    "fav_pct": 0.665
+   },
+   {
+    "away": "MIA",
+    "home": "DEN",
+    "kickoff": "Sun 4:05pm",
+    "fav": "DEN",
+    "fav_pct": 0.89
+   },
+   {
+    "away": "CAR",
+    "home": "MIN",
+    "kickoff": "Sun 4:25pm",
+    "fav": "MIN",
+    "fav_pct": 0.724
+   },
+   {
+    "away": "BUF",
+    "home": "NE",
+    "kickoff": "Sun 4:25pm",
+    "fav": "BUF",
+    "fav_pct": 0.803
+   },
+   {
+    "away": "HOU",
+    "home": "PIT",
+    "kickoff": "Sun 8:20pm",
+    "fav": "HOU",
+    "fav_pct": 0.575
+   },
+   {
+    "away": "DAL",
+    "home": "SEA",
+    "kickoff": "Mon 8:15pm",
+    "fav": "SEA",
+    "fav_pct": 0.724
+   }
+  ],
+  "overall_accuracy": 0.84,
+  "players": [
+   {
+    "name": "Adrock",
+    "picks": [
+     "KC",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "PIT",
+     "SEA"
+    ],
+    "accuracy": 0.857
+   },
+   {
+    "name": "Ray Finkle",
+    "picks": [
+     "KC",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "HOU",
+     "SEA"
+    ],
+    "accuracy": 0.945
+   },
+   {
+    "name": "Rainbow Brite",
+    "picks": [
+     "KC",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "HOU",
+     "SEA"
+    ],
+    "accuracy": 0.844
+   },
+   {
+    "name": "Lari",
+    "picks": [
+     "KC",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "PIT",
+     "SEA"
+    ],
+    "accuracy": 0.769
+   },
+   {
+    "name": "Ruby",
+    "picks": [
+     "KC",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "PIT",
+     "SEA"
+    ],
+    "accuracy": 0.823
+   },
+   {
+    "name": "Rudy Fazutti",
+    "picks": [
+     "LAR",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "PIT",
+     "SEA"
+    ],
+    "accuracy": 0.816
+   },
+   {
+    "name": "Hannah",
+    "picks": [
+     "KC",
+     "DET",
+     "CHI",
+     "CIN",
+     "GB",
+     "SF",
+     "TB",
+     "WSH",
+     "PHI",
+     "DEN",
+     "MIN",
+     "BUF",
+     "PIT",
+     "SEA"
+    ],
+    "accuracy": 0.829
+   }
+  ]
+ },
+ "next": {
+  "week": 14,
+  "kind": "forecast",
+  "basis": "Team ratings from this season's lines (Week 14 lines not out yet)",
+  "games": [
+   {
+    "away": "MIN",
+    "home": "NE",
+    "kickoff": "Thu 8:15pm",
+    "fav": "MIN",
+    "fav_pct": 0.51
+   },
+   {
+    "away": "TB",
+    "home": "BAL",
+    "kickoff": "Sun 1pm",
+    "fav": "BAL",
+    "fav_pct": 0.532
+   },
+   {
+    "away": "NO",
+    "home": "CAR",
+    "kickoff": "Sun 1pm",
+    "fav": "CAR",
+    "fav_pct": 0.632
+   },
+   {
+    "away": "ATL",
+    "home": "CLE",
+    "kickoff": "Sun 1pm",
+    "fav": "ATL",
+    "fav_pct": 0.526
+   },
+   {
+    "away": "TEN",
+    "home": "DET",
+    "kickoff": "Sun 1pm",
+    "fav": "DET",
+    "fav_pct": 0.844
+   },
+   {
+    "away": "CHI",
+    "home": "MIA",
+    "kickoff": "Sun 1pm",
+    "fav": "CHI",
+    "fav_pct": 0.825
+   },
+   {
+    "away": "DEN",
+    "home": "NYJ",
+    "kickoff": "Sun 1pm",
+    "fav": "DEN",
+    "fav_pct": 0.704
+   },
+   {
+    "away": "IND",
+    "home": "PHI",
+    "kickoff": "Sun 1pm",
+    "fav": "PHI",
+    "fav_pct": 0.576
+   },
+   {
+    "away": "HOU",
+    "home": "WSH",
+    "kickoff": "Sun 1pm",
+    "fav": "HOU",
+    "fav_pct": 0.637
+   },
+   {
+    "away": "LAC",
+    "home": "LV",
+    "kickoff": "Sun 4:05pm",
+    "fav": "LV",
+    "fav_pct": 0.502
+   },
+   {
+    "away": "KC",
+    "home": "CIN",
+    "kickoff": "Sun 4:25pm",
+    "fav": "CIN",
+    "fav_pct": 0.523
+   },
+   {
+    "away": "NYG",
+    "home": "SEA",
+    "kickoff": "Sun 4:25pm",
+    "fav": "SEA",
+    "fav_pct": 0.776
+   },
+   {
+    "away": "LAR",
+    "home": "SF",
+    "kickoff": "Sun 4:25pm",
+    "fav": "SF",
+    "fav_pct": 0.579
+   },
+   {
+    "away": "BUF",
+    "home": "GB",
+    "kickoff": "Sun 8:20pm",
+    "fav": "BUF",
+    "fav_pct": 0.603
+   },
+   {
+    "away": "PIT",
+    "home": "JAX",
+    "kickoff": "Mon 8:15pm",
+    "fav": "JAX",
+    "fav_pct": 0.698
+   }
+  ],
+  "overall_accuracy": 0.807,
+  "players": [
+   {
+    "name": "Adrock",
+    "picks": [
+     "MIN",
+     "BAL",
+     "CAR",
+     "CLE",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "HOU",
+     "LV",
+     "CIN",
+     "SEA",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.816
+   },
+   {
+    "name": "Ray Finkle",
+    "picks": [
+     "MIN",
+     "BAL",
+     "CAR",
+     "ATL",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "HOU",
+     "LV",
+     "CIN",
+     "SEA",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.808
+   },
+   {
+    "name": "Rainbow Brite",
+    "picks": [
+     "NE",
+     "BAL",
+     "CAR",
+     "ATL",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "HOU",
+     "LV",
+     "CIN",
+     "SEA",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.844
+   },
+   {
+    "name": "Lari",
+    "picks": [
+     "NE",
+     "BAL",
+     "CAR",
+     "CLE",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "WSH",
+     "LV",
+     "CIN",
+     "SEA",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.755
+   },
+   {
+    "name": "Ruby",
+    "picks": [
+     "NE",
+     "BAL",
+     "CAR",
+     "CLE",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "WSH",
+     "LV",
+     "CIN",
+     "SEA",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.816
+   },
+   {
+    "name": "Rudy Fazutti",
+    "picks": [
+     "NE",
+     "BAL",
+     "CAR",
+     "CLE",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "HOU",
+     "LV",
+     "CIN",
+     "SEA",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.776
+   },
+   {
+    "name": "Hannah",
+    "picks": [
+     "MIN",
+     "BAL",
+     "CAR",
+     "CLE",
+     "DET",
+     "CHI",
+     "DEN",
+     "PHI",
+     "WSH",
+     "LV",
+     "CIN",
+     "NYG",
+     "SF",
+     "BUF",
+     "JAX"
+    ],
+    "accuracy": 0.836
+   }
+  ]
+ }
+}

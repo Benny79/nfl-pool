@@ -4,17 +4,17 @@ A static page showing the pool's standings, each player's picking pattern, proje
 
 ## Updating the page
 
-Everything the page shows comes from two files in `data/`. To update, replace them and push:
+Everything the page shows comes from three files in `data/`. To update, replace them and push:
 
 ```
 git pull
-cp ~/Downloads/standings.json ~/Downloads/weekly.json data/
+cp ~/Downloads/standings.json ~/Downloads/weekly.json ~/Downloads/weeks.json data/
 git add data/
 git commit -m "Update through Week 13"
 git push
 ```
 
-Or, on github.com: open the `data` folder, choose **Add file → Upload files**, drop in the two new files, and commit. GitHub Pages republishes the site about a minute after the commit.
+Or, on github.com: open the `data` folder, choose **Add file → Upload files**, drop in the new files, and commit. GitHub Pages republishes the site about a minute after the commit.
 
 ## Data files
 
@@ -33,6 +33,15 @@ Or, on github.com: open the `data` folder, choose **Add file → Upload files**,
 | `top3_chance`, `first_chance` | Share of simulated finishes in the top 3 / in first (ties share the rank) |
 
 `data/weekly.json`: one row per player per week: `name`, `week`, `points`, `cumulative`.
+
+`data/weeks.json`: the three weekly grids, shown in order: `previous`, `current`, `next`.
+
+| Field | Meaning |
+|---|---|
+| `week`, `kind` | Week number; `results` (actual picks) or `forecast` (estimated picks) |
+| `games[]` | In kickoff order: `away`, `home`, `kickoff`, `fav` (favored team), `fav_pct` (its win chance), and `winner` for results |
+| `players[]` | `name` and `picks` (one per game, same order as `games`); `correct` for results; `accuracy` (how often estimates have matched that player's real picks) for forecasts |
+| `basis`, `overall_accuracy` | Forecasts only: what the estimate is based on, and its overall match rate |
 
 ## Files
 
