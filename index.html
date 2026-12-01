@@ -37,16 +37,16 @@ tr.me td{font-weight:650}
 .err{color:var(--bad)}
 details summary{cursor:pointer;color:var(--muted)}
 details p{color:var(--muted);font-size:13px;max-width:60em}
-.grid td,.grid th{text-align:center;padding:6px 8px}
-.grid th:first-child,.grid td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
-.grid td.pn{white-space:nowrap;text-align:left}
-.grid th.gh{vertical-align:bottom;font-weight:600;color:var(--fg);font-size:12px;line-height:1.25}
+.grid{table-layout:fixed;width:100%}
+.grid td,.grid th{text-align:center;padding:6px 1px;overflow:hidden;text-overflow:clip}
+.grid th:first-child,.grid td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1;width:96px;padding-left:4px;padding-right:4px}
+.grid td.pn{white-space:normal;text-align:left;font-size:13px;line-height:1.2}
+.grid th.gh{vertical-align:bottom;font-weight:600;color:var(--fg);font-size:11px;line-height:1.25;white-space:nowrap}
 .grid th.gh .tm{display:block}
-.grid th.gh .at{display:block;color:var(--muted);font-weight:400;font-size:11px}
-.grid th.gh .gk{font-weight:400}
-.grid td{min-width:46px}
+.grid th.gh .tm.w{color:var(--c3);text-decoration:underline;text-underline-offset:2px}
+.grid td{font-size:13px}
 .grid tr.me td{font-weight:650}
-.grid .gk{display:block;color:var(--muted);font-size:11px}
+.grid .gk{display:block;color:var(--muted);font-size:10px;font-weight:400}
 .ok{background:rgba(27,175,122,.18)}
 .no{background:rgba(192,57,43,.16)}
 .dog{font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -84,7 +84,7 @@ footer{color:var(--muted);font-size:12px}
 
     <div class="panel" role="tabpanel" id="prev" aria-labelledby="tab-prev" hidden>
       <h3 id="prev-h">Last week's picks</h3>
-      <div class="key"><span><i class="ok"></i>Correct</span><span><i class="no"></i>Wrong</span><span>Favorite shown with its win chance</span></div>
+      <div class="key"><span><i class="ok"></i>Correct</span><span><i class="no"></i>Wrong</span><span>Winner underlined in green</span><span>Favorite shown with its win chance</span></div>
       <div class="tw"><table class="grid" id="prev-grid"></table></div>
     </div>
 
@@ -219,17 +219,19 @@ footer{color:var(--muted);font-size:12px}
   // ---- weekly grids: previous (results), current and next (estimates) ----
   const pc = d3.format('.0%');
   function grid(id, wk, results) {
-    const t = document.getElementById(id); t.textContent = '';
+    const t = document.getElementById(id); t.textContent = ''; t.style.minWidth = (96 + wk.games.length * 44) + 'px';
     const decided = wk.games.filter((g) => g.winner).length;
     const hr = t.createTHead().insertRow(), th0 = document.createElement('th'); th0.textContent = 'Player'; hr.appendChild(th0);
     wk.games.forEach((g) => {
       const th = document.createElement('th'); th.className = 'gh';
-      const a = document.createElement('span'); a.className = 'tm'; a.textContent = g.away;
-      const at = document.createElement('span'); at.className = 'at'; at.textContent = '@';
-      const h = document.createElement('span'); h.className = 'tm'; h.textContent = g.home;
+      const won = results && g.winner;
+      const a = document.createElement('span'); a.className = 'tm' + (won === g.away ? ' w' : ''); a.textContent = g.away;
+      const h = document.createElement('span'); h.className = 'tm' + (won === g.home ? ' w' : ''); h.textContent = '@' + g.home;
       const f = document.createElement('span'); f.className = 'gk'; f.textContent = g.fav + ' ' + pc(g.fav_pct);
-      const k = document.createElement('span'); k.className = 'gk'; k.textContent = results && g.winner ? 'won: ' + g.winner : g.kickoff;
-      th.append(a, at, h, f, k); hr.appendChild(th);
+      th.title = g.away + ' at ' + g.home + ', ' + g.kickoff + (won ? ', won by ' + won : '') + '. Favorite ' + g.fav + ' ' + pc(g.fav_pct);
+      th.append(a, h, f);
+      if (!results) { const k = document.createElement('span'); k.className = 'gk'; k.textContent = g.kickoff.replace(/(\d)(am|pm)$/, (m, d, x) => d + x[0]); th.append(k); }
+      hr.appendChild(th);
     });
     const tb = t.createTBody();
     const players = results ? wk.players.slice().sort((a, b) => b.correct - a.correct) : wk.players;
