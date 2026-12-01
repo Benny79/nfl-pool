@@ -39,9 +39,14 @@ details summary{cursor:pointer;color:var(--muted)}
 details p{color:var(--muted);font-size:13px;max-width:60em}
 .grid td,.grid th{text-align:center;padding:6px 8px}
 .grid th:first-child,.grid td:first-child{text-align:left;position:sticky;left:0;background:var(--bg);z-index:1}
-.grid td.game{white-space:nowrap}
+.grid td.pn{white-space:nowrap;text-align:left}
+.grid th.gh{vertical-align:bottom;font-weight:600;color:var(--fg);font-size:12px;line-height:1.25}
+.grid th.gh .tm{display:block}
+.grid th.gh .at{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.grid th.gh .gk{font-weight:400}
+.grid td{min-width:46px}
+.grid tr.me td{font-weight:650}
 .grid .gk{display:block;color:var(--muted);font-size:11px}
-.grid th .acc{display:block;font-weight:400;font-size:11px}
 .ok{background:rgba(27,175,122,.18)}
 .no{background:rgba(192,57,43,.16)}
 .dog{font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -86,14 +91,14 @@ footer{color:var(--muted);font-size:12px}
     <div class="panel" role="tabpanel" id="cur" aria-labelledby="tab-cur">
       <h3 id="cur-h">This week's estimated picks</h3>
       <p class="sub" id="cur-sub"></p>
-      <div class="key"><span><span class="dog">TEAM</span> = expected to take the underdog</span><span>% under each name = how often these estimates have matched that player's real picks</span></div>
+      <div class="key"><span><span class="dog">TEAM</span> = expected to take the underdog</span><span>% beside each name = how often these estimates have matched that player's real picks</span></div>
       <div class="tw"><table class="grid" id="cur-grid"></table></div>
     </div>
 
     <div class="panel" role="tabpanel" id="next" aria-labelledby="tab-next" hidden>
       <h3 id="next-h">Next week's estimated picks</h3>
       <p class="sub" id="next-sub"></p>
-      <div class="key"><span><span class="dog">TEAM</span> = expected to take the underdog</span><span>% under each name = how often these estimates have matched that player's real picks</span></div>
+      <div class="key"><span><span class="dog">TEAM</span> = expected to take the underdog</span><span>% beside each name = how often these estimates have matched that player's real picks</span></div>
       <div class="tw"><table class="grid" id="next-grid"></table></div>
     </div>
   </section>
@@ -215,15 +220,25 @@ footer{color:var(--muted);font-size:12px}
   const pc = d3.format('.0%');
   function grid(id, wk, results) {
     const t = document.getElementById(id); t.textContent = '';
-    const thead = t.createTHead(), hr = thead.insertRow(), th0 = document.createElement('th'); th0.textContent = 'Game'; hr.appendChild(th0);
-    wk.players.forEach((p) => { const th = document.createElement('th'); th.textContent = p.name;
-      const sm = document.createElement('span'); sm.className = 'acc'; sm.textContent = results ? p.correct + ' of ' + wk.games.filter((g) => g.winner).length : pc(p.accuracy) + ' match'; th.appendChild(sm); hr.appendChild(th); });
+    const decided = wk.games.filter((g) => g.winner).length;
+    const hr = t.createTHead().insertRow(), th0 = document.createElement('th'); th0.textContent = 'Player'; hr.appendChild(th0);
+    wk.games.forEach((g) => {
+      const th = document.createElement('th'); th.className = 'gh';
+      const a = document.createElement('span'); a.className = 'tm'; a.textContent = g.away;
+      const at = document.createElement('span'); at.className = 'at'; at.textContent = '@';
+      const h = document.createElement('span'); h.className = 'tm'; h.textContent = g.home;
+      const f = document.createElement('span'); f.className = 'gk'; f.textContent = g.fav + ' ' + pc(g.fav_pct);
+      const k = document.createElement('span'); k.className = 'gk'; k.textContent = results && g.winner ? 'won: ' + g.winner : g.kickoff;
+      th.append(a, at, h, f, k); hr.appendChild(th);
+    });
     const tb = t.createTBody();
-    wk.games.forEach((g, i) => {
-      const tr = tb.insertRow(), td = tr.insertCell(); td.className = 'game';
-      td.append(g.away + ' @ ' + g.home); const k = document.createElement('span'); k.className = 'gk';
-      k.textContent = g.kickoff + ' · ' + g.fav + ' ' + pc(g.fav_pct) + (results && g.winner ? ' · won: ' + g.winner : ''); td.appendChild(k);
-      wk.players.forEach((p) => { const c = tr.insertCell(), pick = p.picks[i]; c.textContent = pick || '—';
+    const players = results ? wk.players.slice().sort((a, b) => b.correct - a.correct) : wk.players;
+    players.forEach((p) => {
+      const tr = tb.insertRow(); if (p.name === ME) tr.className = 'me';
+      const nc = tr.insertCell(); nc.className = 'pn'; nc.append(p.name);
+      const sm = document.createElement('span'); sm.className = 'gk';
+      sm.textContent = results ? p.correct + ' of ' + decided : pc(p.accuracy) + ' match'; nc.appendChild(sm);
+      wk.games.forEach((g, i) => { const c = tr.insertCell(), pick = p.picks[i]; c.textContent = pick || '—';
         if (results) { if (pick && g.winner) c.className = pick === g.winner ? 'ok' : 'no'; }
         else if (pick && pick !== g.fav) c.className = 'dog'; });
     });
