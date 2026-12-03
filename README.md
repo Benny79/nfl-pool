@@ -4,11 +4,11 @@ A static page showing the pool's standings, each player's picking pattern, proje
 
 ## Updating the page
 
-Everything the page shows comes from three files in `data/`. To update, replace them and push:
+Everything the page shows comes from four files in `data/`. To update, replace them and push:
 
 ```
 git pull
-cp ~/Downloads/standings.json ~/Downloads/weekly.json ~/Downloads/weeks.json data/
+cp ~/Downloads/standings.json ~/Downloads/weekly.json ~/Downloads/weeks.json ~/Downloads/extras.json data/
 git add data/
 git commit -m "Update through Week 13"
 git push
@@ -43,8 +43,22 @@ Or, on github.com: open the `data` folder, choose **Add file → Upload files**,
 | `players[]` | `name` and `picks` (one per game, same order as `games`); `correct` for results; `accuracy` (how often estimates have matched that player's real picks) for forecasts |
 | `basis`, `overall_accuracy` | Forecasts only: what the estimate is based on, and its overall match rate |
 
+`data/extras.json`: data for the awards, race, odds-over-time, finish-chance, heatmap and pick-twins sections. Swing games are worked out on the page from `weeks.json`.
+
+| Field | Meaning |
+|---|---|
+| `through_week` | Last completed week |
+| `race[]` | `name`, `week`, `points` (total so far), `rank` (ties share the rank) |
+| `heat[]` | `name`, `week`, `points` (correct that week), `games` (games that week) |
+| `odds[]` | `name`, `week`, `top3`, `first`: chances after that week's games |
+| `finish[]` | `name`, `rank`, `share`: how often the player finishes in that spot |
+| `awards[]` | `icon`, `title`, `winners` (list of names), `stat` (text shown under the names) |
+| `players[]` | Per-player numbers behind the awards: streaks, best week, underdog picks and wins, share of favorites picked |
+| `twins[]` | `a`, `b`, `agree`: share of games where the two players picked the same team |
+
 ## Files
 
 - `index.html`: the page
 - `vendor/d3.min.js`: d3 v7.8.5, bundled so the page has no outside dependencies
+- `fonts/`: Orbitron and Barlow (SIL Open Font License), bundled for the same reason
 - `data/`: the data the page reads

@@ -84,6 +84,46 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
 .dog{color:#f5c542}
 
 
+
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pill{appearance:none;font:600 12px Barlow,system-ui,sans-serif;color:var(--fg);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;cursor:pointer}
+.pill.on,.pill:hover{background:linear-gradient(90deg,#f5c542,#e879f9);color:#1b1036;border-color:transparent}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:6px}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px}
+.award{position:relative;overflow:hidden;border-radius:16px;padding:16px;background:linear-gradient(145deg,rgba(245,197,66,.16),rgba(192,132,252,.10));border:1px solid rgba(245,197,66,.35);opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.award.in{opacity:1;transform:none}
+.award::after{content:"";position:absolute;inset:-60% -30%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.14) 50%,transparent 60%);transform:translateX(-60%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.award .ic{font-size:30px;line-height:1}
+.award .ti{font:700 13px Orbitron,sans-serif;letter-spacing:.06em;margin:10px 0 2px;color:#f5c542;text-transform:uppercase}
+.award .wn{font-size:18px;font-weight:600}
+.award .st{color:var(--muted);font-size:13px}
+.swing{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:8px}
+.sg{border-radius:16px;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.sg .gt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sg .gt b{font:700 16px Orbitron,sans-serif;letter-spacing:.04em}
+.sg .gt span{color:var(--muted);font-size:12px}
+.sg .bar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:10px 0}
+.sg .bar i{display:block}
+.sg .sides{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sg .side h4{margin:0 0 6px;font:700 13px Orbitron,sans-serif;letter-spacing:.05em}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;margin:0 4px 4px 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.chip.ld{border-color:#f5c542;color:#f5c542}
+.sg .foot{color:var(--muted);font-size:12px;margin-top:6px}
+.swing-none{color:var(--muted)}
+.race{position:relative;width:100%}
+.rwk{margin-left:10px;font:900 20px Orbitron,sans-serif;color:#f5c542;text-shadow:0 0 12px rgba(245,197,66,.6)}
+.race text.lab{fill:var(--fg);font-size:13px}
+.heat{border-collapse:separate;border-spacing:3px;width:auto;min-width:100%}
+.heat th{border:0;padding:4px 6px;text-align:center}
+.heat th:first-child{text-align:left}
+.heat td{border:0;text-align:center;padding:8px 6px;border-radius:6px;font-weight:600;min-width:38px;transition:transform .15s}
+.heat td:first-child{text-align:left;background:none;font-weight:500;white-space:nowrap}
+.heat td.c:hover{transform:scale(1.12);position:relative;z-index:1;box-shadow:0 0 0 2px #f5c542}
+.heat tr.me td:first-child{font-weight:700;color:#f5c542}
+.twins td{min-width:52px}
+@media (prefers-reduced-motion:reduce){.award{transition:none;opacity:1;transform:none}.award::after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -95,6 +135,11 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
   </header>
 
   <section class="cards" id="cards" aria-label="Ben at a glance"></section>
+  <section id="awards-sec">
+    <h2>Season awards</h2>
+    <p class="sub" id="awards-sub">Through the latest completed week.</p>
+    <div class="awards" id="awards"></div>
+  </section>
 
   <section id="weeks">
     <h2>Weekly picks</h2>
@@ -126,6 +171,11 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
   </section>
 
   <section>
+    <h2>Swing games this week</h2>
+    <p class="sub" id="swing-sub">Games where the pool is expected to split. Whichever side is right gains a point on the other side.</p>
+    <div class="swing" id="swing"></div>
+  </section>
+  <section>
         <h2>Standings and projections</h2>
     <p class="sub">Win rate = correct picks ÷ picks made. Projected win rate is for the remaining games.</p>
     <div class="tw"><table>
@@ -134,6 +184,17 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
     </table></div>
   </section>
 
+  <section>
+    <div class="hrow"><h2>The race <span class="rwk" id="race-wk"></span></h2><button class="pill" id="race-play" type="button">▶ Replay</button></div>
+    <p class="sub">Total points after each week. Bars re-sort as people pass each other.</p>
+    <div class="race" id="race"></div>
+  </section>
+  <section>
+    <div class="hrow"><h2>Odds over time</h2><div class="seg" role="group" aria-label="Which chance"><button class="pill on" type="button" data-k="top3" aria-pressed="true">Top 3</button><button class="pill" type="button" data-k="first" aria-pressed="false">1st place</button></div></div>
+    <p class="sub">Each player's chance, re-simulated after every week with what was known at the time.</p>
+    <div class="legend" id="odds-legend"></div>
+    <div class="chart" id="odds"></div>
+  </section>
   <section>
     <h2>Chance of finishing in the top 3</h2>
     <div class="chart" id="top3"></div>
@@ -146,11 +207,26 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
   </section>
 
   <section>
+    <h2>Finish chances</h2>
+    <p class="sub">How often each player finishes in each spot across 10,000 simulated seasons. Ties share the spot.</p>
+    <div class="tw"><table class="heat" id="finish"></table></div>
+  </section>
+  <section>
+    <h2>Season heatmap</h2>
+    <p class="sub">Correct picks each week. Brighter = better week.</p>
+    <div class="tw"><table class="heat" id="heat"></table></div>
+  </section>
+  <section>
     <h2>Games behind the leader, by week</h2>
     <div class="legend" id="legend"></div>
     <div class="chart" id="behind"></div>
   </section>
 
+  <section>
+    <h2>Pick twins</h2>
+    <p class="sub">How often two players make the same pick. Brighter = more alike.</p>
+    <div class="tw"><table class="heat twins" id="twins"></table></div>
+  </section>
   <section>
     <h2>How each person picks</h2>
     <p class="sub">Pattern fit = share of their actual picks the pattern reproduces. Underdog = picked the team the betting line had as less likely to win.</p>
@@ -177,9 +253,9 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const pct = d3.format('.1%'), one = d3.format('.1f');
   const ME = 'Ben', HL = ['Ben', 'Adrock', 'Ray Finkle'];
-  let S, W, WK;
+  let S, W, WK, X;
   try {
-    [S, W, WK] = await Promise.all(['standings', 'weekly', 'weeks'].map((f) => fetch('data/' + f + '.json', {cache: 'no-cache'}).then((r) => r.json())));
+    [S, W, WK, X] = await Promise.all(['standings', 'weekly', 'weeks', 'extras'].map((f) => fetch('data/' + f + '.json', {cache: 'no-cache'}).then((r) => r.json())));
   } catch (e) {
     document.getElementById('lede').textContent = 'The data files could not be loaded.';
     document.getElementById('lede').className = 'lede err';
@@ -284,7 +360,7 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
   for (const [week, wr] of byWeek) { const top = d3.max(wr, (r) => +r.cumulative); wr.forEach((r) => behind.push({name: r.name, week, behind: top - r.cumulative})); }
   behind.sort((a, b) => a.week - b.week);
 
-  const colorOf = (n) => n === 'Ben' ? css('--accent') : n === 'Adrock' ? css('--c2') : n === 'Ray Finkle' ? css('--c3') : css('--mutedbar');
+  const colorOf = (n) => n === 'Ben' ? '#f5c542' : n === 'Adrock' ? '#22d3a6' : n === 'Ray Finkle' ? '#c084fc' : css('--mutedbar');
   const lg = document.getElementById('legend');
   [['Ben', 'Ben'], ['Adrock', 'Adrock'], ['Ray Finkle', 'Ray Finkle'], ['Everyone else', '']].forEach(([lab, n]) => {
     const s = document.createElement('span'), sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = colorOf(n); s.appendChild(sw); s.append(lab); lg.appendChild(s);
@@ -343,8 +419,134 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
       .on('pointerleave', () => { tip.hidden = true; });
   }
 
-  const drawAll = () => { drawTop3(); drawFinal(); drawBehind(); };
+
+  // ---------- new visuals ----------
+  const PAL = {'Ben': '#f5c542', 'Adrock': '#22d3a6', 'Ray Finkle': '#c084fc', 'Rainbow Brite': '#fb5c7c', 'Lari': '#60a5fa', 'Ruby': '#f97316', 'Rudy Fazutti': '#a3e635', 'Hannah': '#e879f9'};
+  const pcol = (n) => PAL[n] || '#999';
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (t, c, tx) => { const e = document.createElement(t); if (c) e.className = c; if (tx !== undefined) e.textContent = tx; return e; };
+  const onView = (node, fn) => { if (!('IntersectionObserver' in window)) { fn(); return; } const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, {threshold: 0.25}); io.observe(node); };
+
+  // awards
+  (function () {
+    const box = document.getElementById('awards');
+    X.awards.forEach((a, i) => {
+      const c = el('div', 'award'); c.append(el('div', 'ic', a.icon), el('div', 'ti', a.title), el('div', 'wn', a.winners.join(' & ')), el('div', 'st', a.stat));
+      c.style.transitionDelay = (i * 90) + 'ms'; box.appendChild(c);
+    });
+    document.getElementById('awards-sub').textContent = 'Through Week ' + X.through_week + '.';
+    onView(box, () => box.querySelectorAll('.award').forEach((c) => c.classList.add('in')));
+  })();
+
+  // swing games (Ben's own picks are not shown)
+  (function () {
+    const box = document.getElementById('swing'), wk = WK && WK.current; if (!wk) return;
+    const pts = Object.fromEntries(rows.map((r) => [r.name, r.points])), top = Math.max(...rows.map((r) => r.points));
+    const games = wk.games.map((g, i) => {
+      const sides = {}; wk.players.forEach((p) => { const k = p.picks[i]; if (k) (sides[k] = sides[k] || []).push(p.name); });
+      return {g, sides};
+    }).filter((x) => Object.keys(x.sides).length > 1)
+      .sort((a, b) => Math.min(...Object.values(b.sides).map((v) => v.length)) - Math.min(...Object.values(a.sides).map((v) => v.length)));
+    const agree = wk.games.length - games.length;
+    document.getElementById('swing-sub').textContent = 'Week ' + wk.week + ': ' + games.length + ' game' + (games.length === 1 ? '' : 's') + ' where the pool is expected to split; everyone is expected to agree on the other ' + agree + '. Whichever side is right gains a point on the other.';
+    if (!games.length) { box.append(el('p', 'swing-none', 'No splits expected this week.')); return; }
+    games.forEach(({g, sides}) => {
+      const c = el('div', 'sg'), gt = el('div', 'gt'); gt.append(el('b', '', g.away + ' @ ' + g.home), el('span', '', g.kickoff + ' · ' + g.fav + ' ' + pc(g.fav_pct)));
+      const teams = [g.away, g.home].filter((t) => sides[t]), n = teams.reduce((a, t) => a + sides[t].length, 0);
+      const bar = el('div', 'bar'); teams.forEach((t, j) => { const i = el('i'); i.style.width = (100 * sides[t].length / n) + '%'; i.style.background = j ? '#c084fc' : '#22d3a6'; bar.appendChild(i); });
+      const sd = el('div', 'sides');
+      teams.forEach((t, j) => { const d = el('div', 'side'), h = el('h4', '', t + (t === g.fav ? ' (fav)' : ' (dog)')); h.style.color = j ? '#c084fc' : '#22d3a6'; d.appendChild(h);
+        sides[t].forEach((nm) => d.appendChild(el('span', 'chip' + (top - (pts[nm] || 0) <= 2 ? ' ld' : ''), nm))); sd.appendChild(d); });
+      c.append(gt, bar, sd, el('div', 'foot', 'Gold = within 2 points of the lead.')); box.appendChild(c);
+    });
+  })();
+
+  // bar chart race
+  let raceTimer;
+  function drawRace(animate) {
+    const box = document.getElementById('race'); box.textContent = ''; clearInterval(raceTimer);
+    const weeks = [...new Set(X.race.map((r) => r.week))].sort((a, b) => a - b), names = [...new Set(X.race.map((r) => r.name))];
+    const Wd = box.clientWidth, rh = 34, m = {t: 6, r: 56, b: 6, l: 110}, H = m.t + m.b + names.length * rh;
+    const svg = d3.select(box).append('svg').attr('width', Wd).attr('height', H).attr('role', 'img').attr('aria-label', 'Total points by week for each player');
+    const max = d3.max(X.race, (r) => r.points), x = d3.scaleLinear([0, max], [m.l, Wd - m.r]);
+    const wl = document.getElementById('race-wk');
+    const defs = svg.append('defs');
+    names.forEach((n, i) => { const g = defs.append('linearGradient').attr('id', 'rg' + i); g.append('stop').attr('offset', '0%').attr('stop-color', pcol(n)).attr('stop-opacity', .35); g.append('stop').attr('offset', '100%').attr('stop-color', pcol(n)); });
+    const gi = Object.fromEntries(names.map((n, i) => [n, i]));
+    const step = (k, dur) => {
+      const w = weeks[k], data = X.race.filter((r) => r.week === w).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+      wl.textContent = 'WK ' + w;
+      const y = (i) => m.t + i * rh;
+      const g = svg.selectAll('g.r').data(data, (d) => d.name).join((en) => { const g = en.append('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${y(i)})`);
+        g.append('rect').attr('x', m.l).attr('y', 4).attr('height', rh - 10).attr('rx', 6).attr('width', 0).style('fill', (d) => `url(#rg${gi[d.name]})`).style('filter', (d) => d.name === ME ? 'drop-shadow(0 0 8px rgba(245,197,66,.6))' : null);
+        g.append('text').attr('class', 'lab').attr('x', m.l - 8).attr('y', rh / 2 - 1).attr('dy', '.35em').attr('text-anchor', 'end').style('font-weight', (d) => d.name === ME ? 700 : 400).text((d) => d.name);
+        g.append('text').attr('class', 'v').attr('y', rh / 2 - 1).attr('dy', '.35em').style('fill', css('--fg')).style('font-weight', 700); return g; });
+      const t = svg.transition().duration(dur).ease(d3.easeCubicInOut);
+      g.transition(t).attr('transform', (d, i) => `translate(0,${y(i)})`);
+      g.select('rect').transition(t).attr('width', (d) => Math.max(0, x(d.points) - m.l));
+      g.select('text.v').transition(t).attr('x', (d) => x(d.points) + 6).tween('text', function (d) { const i = d3.interpolateRound(+this.textContent || 0, d.points); return (u) => { this.textContent = i(u); }; });
+    };
+    if (!animate || RM) { step(weeks.length - 1, 0); return; }
+    let k = 0; step(0, 400); raceTimer = setInterval(() => { k++; if (k >= weeks.length) { clearInterval(raceTimer); return; } step(k, 650); }, 800);
+  }
+  document.getElementById('race-play').addEventListener('click', () => drawRace(true));
+
+  // odds over time
+  let oddsKey = 'top3';
+  document.querySelectorAll('.seg .pill').forEach((b) => b.addEventListener('click', () => { oddsKey = b.dataset.k; document.querySelectorAll('.seg .pill').forEach((o) => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); }); drawOdds(true); }));
+  (function () { const lg = document.getElementById('odds-legend'); Object.keys(PAL).forEach((n) => { const s = el('span'), sw = el('span', 'sw'); sw.style.background = pcol(n); s.append(sw, n); lg.appendChild(s); }); })();
+  function drawOdds(animate) {
+    const box = document.getElementById('odds'); box.textContent = '';
+    const Wd = box.clientWidth, H = 300, m = {t: 12, r: 16, b: 30, l: 44};
+    const svg = d3.select(box).append('svg').attr('width', Wd).attr('height', H).attr('role', 'img').attr('aria-label', 'Chance of each player finishing ' + (oddsKey === 'top3' ? 'in the top 3' : 'first') + ' by week');
+    const wk = d3.extent(X.odds, (r) => r.week), x = d3.scaleLinear(wk, [m.l, Wd - m.r]), y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(wk[1] - wk[0], Math.floor(Wd / 50))).tickFormat((d) => 'Wk ' + d));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%')).tickSize(-(Wd - m.l - m.r))).call((g) => g.selectAll('.tick line').style('stroke', css('--grid')));
+    const series = d3.groups(X.odds, (r) => r.name).sort((a, b) => (a[0] === ME) - (b[0] === ME));
+    const line = d3.line().x((r) => x(r.week)).y((r) => y(r[oddsKey])).curve(d3.curveMonotoneX);
+    const p = svg.selectAll('path.s').data(series).join('path').attr('class', 's').attr('d', ([, r]) => line(r)).style('fill', 'none').style('stroke', ([n]) => pcol(n))
+      .style('stroke-width', ([n]) => n === ME ? 3.5 : 2).style('opacity', ([n]) => n === ME ? 1 : .8).style('filter', ([n]) => n === ME ? 'drop-shadow(0 0 6px rgba(245,197,66,.7))' : null);
+    if (animate && !RM) p.each(function () { const L = this.getTotalLength(); d3.select(this).attr('stroke-dasharray', L + ' ' + L).attr('stroke-dashoffset', L).transition().duration(1400).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0); });
+    const lastW = wk[1];
+    svg.selectAll('circle.e').data(series).join('circle').attr('class', 'e').attr('cx', x(lastW)).attr('cy', ([, r]) => y(r.find((d) => d.week === lastW)[oddsKey])).attr('r', ([n]) => n === ME ? 5 : 3.5).style('fill', ([n]) => pcol(n));
+    const tip = tipFor(box);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', Wd - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => { const [px, py] = d3.pointer(ev, box); const w = Math.round(x.invert(px)); const r = X.odds.filter((d) => d.week === w).sort((a, b) => b[oddsKey] - a[oddsKey]); if (!r.length) { tip.hidden = true; return; } show(box, tip, ['After Week ' + w].concat(r.map((d) => d.name + ': ' + pc(d[oddsKey]))), px, py); })
+      .on('pointerleave', () => { tip.hidden = true; });
+  }
+
+  // heat tables
+  const gold = d3.interpolateRgb('rgba(255,255,255,0.04)', '#f5c542'), teal = d3.interpolateRgb('rgba(255,255,255,0.04)', '#22d3a6'), pink = d3.interpolateRgb('rgba(255,255,255,0.04)', '#e879f9');
+  const cell = (tr, txt, bg, title) => { const td = tr.insertCell(); td.className = 'c'; td.textContent = txt; td.style.background = bg; if (title) td.title = title; const c = d3.color(bg); td.style.color = c && (c.r * .3 + c.g * .59 + c.b * .11) > 150 && c.opacity > .5 ? '#1b1036' : 'var(--fg)'; return td; };
+  const order = rows.map((r) => r.name);
+  (function () {
+    const t = document.getElementById('finish'), hr = t.createTHead().insertRow(); hr.appendChild(el('th', '', 'Player'));
+    const nR = order.length; for (let k = 1; k <= nR; k++) hr.appendChild(el('th', '', k === 1 ? '1st' : k === 2 ? '2nd' : k === 3 ? '3rd' : k + 'th'));
+    const tb = t.createTBody();
+    order.forEach((n) => { const tr = tb.insertRow(); if (n === ME) tr.className = 'me'; tr.insertCell().textContent = n;
+      for (let k = 1; k <= nR; k++) { const f = X.finish.find((d) => d.name === n && d.rank === k), v = f ? f.share : 0;
+        cell(tr, v >= 0.005 ? d3.format('.0%')(v) : v > 0 ? '<1%' : '', v ? (k <= 3 ? gold : pink)(Math.min(1, Math.sqrt(v) * 1.1)) : 'transparent', n + ': ' + pct(v) + ' chance of finishing ' + k + (k === 1 ? 'st' : k === 2 ? 'nd' : k === 3 ? 'rd' : 'th')); } });
+  })();
+  (function () {
+    const t = document.getElementById('heat'), weeks = [...new Set(X.heat.map((d) => d.week))], hr = t.createTHead().insertRow(); hr.appendChild(el('th', '', 'Player'));
+    weeks.forEach((w) => hr.appendChild(el('th', '', 'Wk ' + w)));
+    const tb = t.createTBody(), rate = (d) => d.points / d.games, lo = d3.min(X.heat, rate), hi = d3.max(X.heat, rate);
+    order.forEach((n) => { const tr = tb.insertRow(); if (n === ME) tr.className = 'me'; tr.insertCell().textContent = n;
+      weeks.forEach((w) => { const d = X.heat.find((h) => h.name === n && h.week === w); cell(tr, d.points, teal(0.08 + 0.92 * (rate(d) - lo) / (hi - lo || 1)), n + ', Week ' + w + ': ' + d.points + ' of ' + d.games); }); });
+  })();
+  (function () {
+    const t = document.getElementById('twins'), hr = t.createTHead().insertRow(); hr.appendChild(el('th', '', ''));
+    order.forEach((n) => hr.appendChild(el('th', '', n.split(' ')[0])));
+    const off = X.twins.filter((d) => d.a !== d.b), lo = d3.min(off, (d) => d.agree), hi = d3.max(off, (d) => d.agree), tb = t.createTBody();
+    order.forEach((a) => { const tr = tb.insertRow(); if (a === ME) tr.className = 'me'; tr.insertCell().textContent = a;
+      order.forEach((b) => { const d = X.twins.find((z) => z.a === a && z.b === b);
+        if (a === b) { const td = tr.insertCell(); td.textContent = '—'; td.style.color = 'var(--muted)'; return; }
+        cell(tr, d3.format('.0%')(d.agree), pink(0.08 + 0.92 * (d.agree - lo) / (hi - lo || 1)), a + ' and ' + b + ' make the same pick ' + pct(d.agree) + ' of the time'); }); });
+  })();
+
+  const drawAll = () => { drawTop3(); drawFinal(); drawBehind(); drawRace(false); drawOdds(false); };
   drawAll();
+  if (!RM) { onView(document.getElementById('race'), () => drawRace(true)); onView(document.getElementById('odds'), () => drawOdds(true)); }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
 })();
