@@ -99,6 +99,11 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
 .award .ti{font:700 13px Orbitron,sans-serif;letter-spacing:.06em;margin:10px 0 2px;color:#f5c542;text-transform:uppercase}
 .award .wn{font-size:18px;font-weight:600}
 .award .st{color:var(--muted);font-size:13px}
+.award.bad{background:linear-gradient(145deg,rgba(96,165,250,.16),rgba(251,92,124,.14));border-color:rgba(251,92,124,.45)}
+.award.bad .ti{color:#fb5c7c}
+.award.bad .ic{display:inline-block;animation:wobble 2.8s ease-in-out infinite}
+@keyframes wobble{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-12deg)}85%{transform:rotate(10deg)}92%{transform:rotate(-5deg)}}
+.award .tag{position:absolute;top:12px;right:12px;font:700 10px Orbitron,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fb5c7c;border:1px solid rgba(251,92,124,.5);border-radius:999px;padding:2px 8px}
 .swing{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:8px}
 .sg{border-radius:16px;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
 .sg .gt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -123,7 +128,7 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
 .heat td.c:hover{transform:scale(1.12);position:relative;z-index:1;box-shadow:0 0 0 2px #f5c542}
 .heat tr.me td:first-child{font-weight:700;color:#f5c542}
 .twins td{min-width:52px}
-@media (prefers-reduced-motion:reduce){.award{transition:none;opacity:1;transform:none}.award::after{animation:none;display:none}}
+@media (prefers-reduced-motion:reduce){.award.bad .ic{animation:none}.award{transition:none;opacity:1;transform:none}.award::after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -431,7 +436,8 @@ section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,2
   (function () {
     const box = document.getElementById('awards');
     X.awards.forEach((a, i) => {
-      const c = el('div', 'award'); c.append(el('div', 'ic', a.icon), el('div', 'ti', a.title), el('div', 'wn', a.winners.join(' & ')), el('div', 'st', a.stat));
+      const c = el('div', 'award' + (a.kind === 'bad' ? ' bad' : '')); c.append(el('div', 'ic', a.icon), el('div', 'ti', a.title), el('div', 'wn', a.winners.join(' & ')), el('div', 'st', a.stat));
+      if (a.kind === 'bad') c.appendChild(el('span', 'tag', 'Booby prize'));
       c.style.transitionDelay = (i * 90) + 'ms'; box.appendChild(c);
     });
     document.getElementById('awards-sub').textContent = 'Through Week ' + X.through_week + '.';

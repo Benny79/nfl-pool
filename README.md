@@ -52,7 +52,7 @@ Or, on github.com: open the `data` folder, choose **Add file → Upload files**,
 | `heat[]` | `name`, `week`, `points` (correct that week), `games` (games that week) |
 | `odds[]` | `name`, `week`, `top3`, `first`: chances after that week's games |
 | `finish[]` | `name`, `rank`, `share`: how often the player finishes in that spot |
-| `awards[]` | `icon`, `title`, `winners` (list of names), `stat` (text shown under the names) |
+| `awards[]` | `icon`, `title`, `winners` (list of names), `stat` (text shown under the names), and `kind: "bad"` for booby prizes |
 | `players[]` | Per-player numbers behind the awards: streaks, best week, underdog picks and wins, share of favorites picked |
 | `twins[]` | `a`, `b`, `agree`: share of games where the two players picked the same team |
 
