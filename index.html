@@ -62,6 +62,28 @@ details p{color:var(--muted);font-size:13px;max-width:60em}
 h3{font-size:15px;font-weight:600;margin:0 0 2px}
 @media (max-width:480px){.tabs{gap:0}.tabbtn{padding:8px 8px 6px;font-size:14px}.tabbtn .tw2{font-size:11px}}
 footer{color:var(--muted);font-size:12px}
+/* theme */
+@font-face{font-family:'Orbitron';font-weight:500;font-display:swap;src:url(fonts/orbitron-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-weight:700;font-display:swap;src:url(fonts/orbitron-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-weight:900;font-display:swap;src:url(fonts/orbitron-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+
+:root,:root{--bg:#120a26;--panel:rgba(255,255,255,.06);--fg:#f4efff;--muted:#b3a6d9;--line:rgba(255,255,255,.12);--grid:rgba(255,255,255,.08);--axis:rgba(255,255,255,.3);--accent:#f5c542;--c2:#c084fc;--c3:#22d3a6;--mutedbar:rgba(255,255,255,.2);--bad:#fb5c7c;--pop:#20133f}
+body{font-family:Barlow,system-ui,sans-serif;background:radial-gradient(900px 600px at 10% -10%,#5b21b6 0,transparent 60%),radial-gradient(800px 600px at 110% 10%,#be185d 0,transparent 55%),#120a26;background-attachment:fixed}
+h1{font:900 44px/1.05 Orbitron,sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,#f5c542,#fff 50%,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2,h3{font-family:Orbitron,sans-serif;font-weight:700;letter-spacing:.06em;font-size:17px}
+section:not(.cards){background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;backdrop-filter:blur(8px)}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(245,197,66,.35);border-radius:18px;backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(91,33,182,.35)}
+.card .v{font:700 34px/1.2 Orbitron,sans-serif;color:#f5c542}
+.grid th:first-child,.grid td:first-child{background:#1b1036}
+.ok{background:linear-gradient(135deg,rgba(34,211,166,.45),rgba(34,211,166,.15))}
+.no{background:linear-gradient(135deg,rgba(251,92,124,.45),rgba(251,92,124,.12))}
+.grid td{border-radius:0}
+.tabbtn[aria-selected="true"]{color:#f5c542;border-bottom-color:#f5c542}
+.dog{color:#f5c542}
+
+
 </style>
 </head>
 <body>
@@ -191,6 +213,7 @@ footer{color:var(--muted);font-size:12px}
     rows.forEach((r) => {
       const tr = document.createElement('tr'); if (r.name === ME) tr.className = 'me';
       cols.forEach(([f, fmt, cl]) => { const td = document.createElement('td'); if (cl) td.className = cl; const v = r[f]; td.textContent = v === null || v === undefined ? '—' : (fmt ? fmt(v) : v); tr.appendChild(td); });
+      if (id === 'standings') { const rk = 1 + rows.filter((o) => o.points > r.points).length; if (rk <= 3) tr.firstChild.textContent = ['🥇', '🥈', '🥉'][rk - 1] + ' ' + tr.firstChild.textContent; }
       tb.appendChild(tr);
     });
   };
