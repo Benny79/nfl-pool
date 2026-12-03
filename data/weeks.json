@@ -321,98 +321,98 @@
     "home": "LAR",
     "kickoff": "Thu 8:15pm",
     "fav": "KC",
-    "fav_pct": 0.543
+    "fav_pct": 0.515
    },
    {
     "away": "DET",
     "home": "ATL",
     "kickoff": "Sun 1pm",
     "fav": "DET",
-    "fav_pct": 0.688
+    "fav_pct": 0.679
    },
    {
     "away": "JAX",
     "home": "CHI",
     "kickoff": "Sun 1pm",
     "fav": "CHI",
-    "fav_pct": 0.632
+    "fav_pct": 0.591
    },
    {
     "away": "CIN",
     "home": "CLE",
     "kickoff": "Sun 1pm",
     "fav": "CIN",
-    "fav_pct": 0.752
+    "fav_pct": 0.749
    },
    {
     "away": "GB",
     "home": "NO",
     "kickoff": "Sun 1pm",
     "fav": "GB",
-    "fav_pct": 0.737
+    "fav_pct": 0.707
    },
    {
     "away": "SF",
     "home": "NYG",
     "kickoff": "Sun 1pm",
     "fav": "SF",
-    "fav_pct": 0.701
+    "fav_pct": 0.718
    },
    {
     "away": "LAC",
     "home": "TB",
     "kickoff": "Sun 1pm",
     "fav": "TB",
-    "fav_pct": 0.755
+    "fav_pct": 0.726
    },
    {
     "away": "WSH",
     "home": "TEN",
     "kickoff": "Sun 1pm",
     "fav": "WSH",
-    "fav_pct": 0.701
+    "fav_pct": 0.648
    },
    {
     "away": "PHI",
     "home": "ARI",
     "kickoff": "Sun 4:05pm",
     "fav": "PHI",
-    "fav_pct": 0.665
+    "fav_pct": 0.661
    },
    {
     "away": "MIA",
     "home": "DEN",
     "kickoff": "Sun 4:05pm",
     "fav": "DEN",
-    "fav_pct": 0.89
+    "fav_pct": 0.895
    },
    {
     "away": "CAR",
     "home": "MIN",
     "kickoff": "Sun 4:25pm",
     "fav": "MIN",
-    "fav_pct": 0.724
+    "fav_pct": 0.734
    },
    {
     "away": "BUF",
     "home": "NE",
     "kickoff": "Sun 4:25pm",
     "fav": "BUF",
-    "fav_pct": 0.803
+    "fav_pct": 0.798
    },
    {
     "away": "HOU",
     "home": "PIT",
     "kickoff": "Sun 8:20pm",
     "fav": "HOU",
-    "fav_pct": 0.575
+    "fav_pct": 0.553
    },
    {
     "away": "DAL",
     "home": "SEA",
     "kickoff": "Mon 8:15pm",
     "fav": "SEA",
-    "fav_pct": 0.724
+    "fav_pct": 0.714
    }
   ],
   "overall_accuracy": 0.84,
@@ -569,49 +569,56 @@
     "home": "NE",
     "kickoff": "Thu 8:15pm",
     "fav": "MIN",
-    "fav_pct": 0.51
+    "fav_pct": 0.508
    },
    {
     "away": "TB",
     "home": "BAL",
     "kickoff": "Sun 1pm",
     "fav": "BAL",
-    "fav_pct": 0.532
+    "fav_pct": 0.544
    },
    {
     "away": "NO",
     "home": "CAR",
     "kickoff": "Sun 1pm",
     "fav": "CAR",
-    "fav_pct": 0.632
+    "fav_pct": 0.625
+   },
+   {
+    "away": "KC",
+    "home": "CIN",
+    "kickoff": "Sun 1pm",
+    "fav": "CIN",
+    "fav_pct": 0.53
    },
    {
     "away": "ATL",
     "home": "CLE",
     "kickoff": "Sun 1pm",
     "fav": "ATL",
-    "fav_pct": 0.526
+    "fav_pct": 0.522
    },
    {
     "away": "TEN",
     "home": "DET",
     "kickoff": "Sun 1pm",
     "fav": "DET",
-    "fav_pct": 0.844
+    "fav_pct": 0.834
    },
    {
     "away": "CHI",
     "home": "MIA",
     "kickoff": "Sun 1pm",
     "fav": "CHI",
-    "fav_pct": 0.825
+    "fav_pct": 0.821
    },
    {
     "away": "DEN",
     "home": "NYJ",
     "kickoff": "Sun 1pm",
     "fav": "DEN",
-    "fav_pct": 0.704
+    "fav_pct": 0.705
    },
    {
     "away": "IND",
@@ -625,49 +632,42 @@
     "home": "WSH",
     "kickoff": "Sun 1pm",
     "fav": "HOU",
-    "fav_pct": 0.637
+    "fav_pct": 0.643
    },
    {
     "away": "LAC",
     "home": "LV",
     "kickoff": "Sun 4:05pm",
-    "fav": "LV",
-    "fav_pct": 0.502
-   },
-   {
-    "away": "KC",
-    "home": "CIN",
-    "kickoff": "Sun 4:25pm",
-    "fav": "CIN",
-    "fav_pct": 0.523
+    "fav": "LAC",
+    "fav_pct": 0.501
    },
    {
     "away": "NYG",
     "home": "SEA",
     "kickoff": "Sun 4:25pm",
     "fav": "SEA",
-    "fav_pct": 0.776
+    "fav_pct": 0.777
    },
    {
     "away": "LAR",
     "home": "SF",
     "kickoff": "Sun 4:25pm",
     "fav": "SF",
-    "fav_pct": 0.579
+    "fav_pct": 0.581
    },
    {
     "away": "BUF",
     "home": "GB",
     "kickoff": "Sun 8:20pm",
     "fav": "BUF",
-    "fav_pct": 0.603
+    "fav_pct": 0.607
    },
    {
     "away": "PIT",
     "home": "JAX",
     "kickoff": "Mon 8:15pm",
     "fav": "JAX",
-    "fav_pct": 0.698
+    "fav_pct": 0.704
    }
   ],
   "overall_accuracy": 0.807,
@@ -678,6 +678,7 @@
      "MIN",
      "BAL",
      "CAR",
+     "CIN",
      "CLE",
      "DET",
      "CHI",
@@ -685,7 +686,6 @@
      "PHI",
      "HOU",
      "LV",
-     "CIN",
      "SEA",
      "SF",
      "BUF",
@@ -699,6 +699,7 @@
      "MIN",
      "BAL",
      "CAR",
+     "CIN",
      "ATL",
      "DET",
      "CHI",
@@ -706,7 +707,6 @@
      "PHI",
      "HOU",
      "LV",
-     "CIN",
      "SEA",
      "SF",
      "BUF",
@@ -720,6 +720,7 @@
      "NE",
      "BAL",
      "CAR",
+     "CIN",
      "ATL",
      "DET",
      "CHI",
@@ -727,7 +728,6 @@
      "PHI",
      "HOU",
      "LV",
-     "CIN",
      "SEA",
      "SF",
      "BUF",
@@ -741,6 +741,7 @@
      "NE",
      "BAL",
      "CAR",
+     "CIN",
      "CLE",
      "DET",
      "CHI",
@@ -748,7 +749,6 @@
      "PHI",
      "WSH",
      "LV",
-     "CIN",
      "SEA",
      "SF",
      "BUF",
@@ -762,6 +762,7 @@
      "NE",
      "BAL",
      "CAR",
+     "CIN",
      "CLE",
      "DET",
      "CHI",
@@ -769,7 +770,6 @@
      "PHI",
      "WSH",
      "LV",
-     "CIN",
      "SEA",
      "SF",
      "BUF",
@@ -783,6 +783,7 @@
      "NE",
      "BAL",
      "CAR",
+     "CIN",
      "CLE",
      "DET",
      "CHI",
@@ -790,7 +791,6 @@
      "PHI",
      "HOU",
      "LV",
-     "CIN",
      "SEA",
      "SF",
      "BUF",
@@ -804,6 +804,7 @@
      "MIN",
      "BAL",
      "CAR",
+     "CIN",
      "CLE",
      "DET",
      "CHI",
@@ -811,7 +812,6 @@
      "PHI",
      "WSH",
      "LV",
-     "CIN",
      "NYG",
      "SF",
      "BUF",
